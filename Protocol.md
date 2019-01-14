@@ -11,6 +11,10 @@
                 ??? TBD
 
 # Examples
+Reset all runs
+
+    Send 0x52
+
 Reset all runs and program single controller run for N64
 
     Send 0x52 0x53 0x41 0x4D 0x01
@@ -22,3 +26,24 @@ Reset all runs and program dual controller run for N64
 Send data for Run 1/A with 1 controller
 
     Send 0x41 0xFF 0xFF 0xFF 0xFF
+
+# N64 Input Data
+
+    0x0001 C-Right
+    0x0002 C-Left
+    0x0004 C-Down
+    0x0008 C-Up
+    0x0010 R
+    0x0020 L
+    0x0040 (reserved/unused)
+    0x0080 (reserved/unused)
+    0x0100 Digital Pad Right
+    0x0200 Digital Pad Left
+    0x0400 Digital Pad Down
+    0x0800 Digital Pad Up
+    0x1000 Start
+    0x2000 Z
+    0x4000 B
+    0x8000 A
+
+Plus 1 byte for the X axis and 1 byte for the Y axis
