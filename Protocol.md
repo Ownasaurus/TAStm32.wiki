@@ -1,4 +1,5 @@
 # Commands
+## Computer to TAStm32
     'A' - 'D': Feeds the configured run with new data. See below for details
     'R': Reset/clear all configuration
     'S': setup:
@@ -9,6 +10,14 @@
                 ??? TBD
             'N': NES run:
                 ??? TBD
+## TAStm32 to Computer
+    0x01 - Reset successful
+    0xFF - Prefix (A,B,C,D,R,S) not understood
+    0xFE - run number (A,B,C,D) not recognized
+    0xFD - Number of controllers (should be 1,2,3,4) not recognized
+    0xFC - Console type (should be 'M','S','N') not understood
+    0xEE - Command ended unexpectedly (Ex: SAN instead of SAN1)
+
 
 # Examples
 Reset all runs
