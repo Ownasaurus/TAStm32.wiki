@@ -17,8 +17,6 @@
     0xFE - run number (A,B,C,D) not recognized
     0xFD - Number of controllers (should be 1,2,3,4) not recognized
     0xFC - Console type (should be 'M','S','N') not understood
-    0xEE - Command ended unexpectedly (Ex: SAN instead of SAN1)
-
 
 # Examples
 Reset all runs
