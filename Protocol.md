@@ -11,7 +11,8 @@
             'N': NES run:
                 ??? TBD
 ## TAStm32 to Computer
-    0x01 - Reset successful
+    0x01R - Reset successful
+    0x01S - Setup successful
     0xFF - Prefix (A,B,C,D,R,S) not understood
     0xFE - run number (A,B,C,D) not recognized
     0xFD - Number of controllers (should be 1,2,3,4) not recognized
