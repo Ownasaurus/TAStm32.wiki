@@ -17,23 +17,24 @@
     0xFE - run number (A,B,C,D) not recognized
     0xFD - Number of controllers (should be 1,2,3,4) not recognized
     0xFC - Console type (should be 'M','S','N') not understood
+    0xB0 - Buffer is full so more run data could not be added (B0 = Buffer Overrun)
 
 # Examples
 Reset all runs
 
-    Send 0x52
+    Send 0x52 ('R')
 
 Reset all runs and program single controller run for N64
 
-    Send 0x52 0x53 0x41 0x4D 0x01
+    Send 0x52 ('R') 0x53 ('S') 0x41 ('A') 0x4D ('M') 0x01
 
 Reset all runs and program dual controller run for N64
 
-    Send 0x52 0x53 0x41 0x4D 0x02
+    Send 0x52 ('R') 0x53 ('S') 0x41 ('A') 0x4D ('M') 0x02
 
 Send data for Run 1/A with 1 controller
 
-    Send 0x41 0xFF 0xFF 0xFF 0xFF
+    Send 0x41 ('A') 0xFF 0xFF 0xFF 0xFF
 
 # N64 Input Data
 
