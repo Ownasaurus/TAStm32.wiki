@@ -57,3 +57,24 @@ Send data for Run 1/A with 1 controller
     0x8000 A
 
 Plus 1 byte for the X axis and 1 byte for the Y axis
+
+# SNES Input Data
+
+
+    0x0001   4 Button
+    0x0002   3 Button
+    0x0004   2 Button
+    0x0008   1 Button
+    0x0010   R Button
+    0x0020   L Button
+    0x0040   X Button
+    0x0080   A Button
+
+    0x0100   Dpad Right
+    0x0200   Dpad Left
+    0x0400   Dpad Down
+    0x0800   Dpad Up
+    0x1000   Start Button
+    0x2000   Select Button
+    0x4000   Y Button
+    0x8000   B Button
