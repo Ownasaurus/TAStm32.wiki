@@ -13,12 +13,14 @@
 ## TAStm32 to Computer
     0x01R - Reset successful
     0x01S - Setup successful
-    'A' - 'D': The configured run latched with new data, so the buffer wants another frame of input
+    'A' - 'D': The configured run latched with new data,
+               so the buffer wants another frame of input
     0xFF - Prefix (A,B,C,D,R,S) not understood
     0xFE - run number (A,B,C,D) not recognized
     0xFD - Number of controllers (should be 1,2,3,4) not recognized
     0xFC - Console type (should be 'M','S','N') not understood
     0xB0 - Buffer is full so more run data could not be added (B0 = Buffer Overrun)
+    0xB2 - Buffer is empty so more run data could not be provided to the console (B2 = Buffer Underrun)
 
 # Examples
 Reset all runs
