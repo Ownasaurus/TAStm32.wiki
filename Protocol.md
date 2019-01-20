@@ -5,11 +5,15 @@
     'S': setup:
         'A' - 'D': Run to configure:
             'M': N64 run:
-                0x00: (1 byte int) number of controllers
+                0x00: Controller byte
+                0x00: Settings byte
             'S': SNES run:
-                ??? TBD
+                0x00: Controller byte
+                0x00: Settings byte
             'N': NES run:
-                ??? TBD
+                0x00: Controller byte
+                0x00: Settings byte
+    
 ## TAStm32 to Computer
     0x01R - Reset successful
     0x01S - Setup successful
@@ -22,18 +26,42 @@
     0xB0 - Buffer is full so more run data could not be added (B0 = Buffer Overrun)
     0xB2 - Buffer is empty so more run data could not be provided to the console (B2 = Buffer Underrun)
 
+## Controller Byte
+    0x80 : controller p1-1
+    0x40 : controller p1-2
+    0x20 : controller p1-3
+    0x10 : controller p1-4
+    0x08 : controller p2-1
+    0x04 : controller p2-2
+    0x02 : controller p2-3
+    0x01 : controller p2-4
+
+## Settings Byte
+    0x80 : dpcm enable flag
+    0x40 : overread value
+    0x20 : window mode
+    0x10 : window mode
+    0x08 : window mode
+    0x04 : window mode
+    0x02 : window mode
+    0x01 : window mode
+
 # Examples
 Reset all runs
 
     Send 0x52 ('R')
 
+Reset all runs and program single controller run for NES with dpcm fix
+
+    Send 0x52 ('R') 0x53 ('S') 0x41 ('A') 0x4E ('N') 0x80 ('Controller Byte') 0x80 ('Settings Byte')
+
 Reset all runs and program single controller run for N64
 
-    Send 0x52 ('R') 0x53 ('S') 0x41 ('A') 0x4D ('M') 0x01
+    Send 0x52 ('R') 0x53 ('S') 0x41 ('A') 0x4D ('M') 0x80 ('Controller Byte') 0x00 ('Settings Byte')
 
 Reset all runs and program dual controller run for N64
 
-    Send 0x52 ('R') 0x53 ('S') 0x41 ('A') 0x4D ('M') 0x02
+    Send 0x52 ('R') 0x53 ('S') 0x41 ('A') 0x4D ('M') 0x88 ('Controller Byte') 0x00 ('Settings Byte')
 
 Send data for Run 1/A with 1 controller
 
@@ -61,7 +89,6 @@ Send data for Run 1/A with 1 controller
 Plus 1 byte for the X axis and 1 byte for the Y axis
 
 # SNES Input Data
-
 
     0x0001   4 Button
     0x0002   3 Button
