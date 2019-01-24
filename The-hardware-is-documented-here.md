@@ -1,0 +1,7 @@
+# Interfacing the gaming console with the TAStm32
+Support for multiple consoles is accomplished in a modular fashion using RJ45 ports and cables designed by micro500. The console data lines have been spliced into a highly shielded Cat6 cable (to minimize electromagnetic interference) as follows:
+
+![NES/SNES through RJ45](https://i.imgur.com/jicE8Ju.png)
+![Pin numbering](http://www.zytrax.com/images/rj45_top_front.gif)
+
+TODO: Add a diagram of the N64 cable
