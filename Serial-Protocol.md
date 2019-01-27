@@ -13,6 +13,11 @@
             'N': NES run:
                 0x00: Controller byte
                 0x00: Settings byte
+    'T': Change Run DPCM Mode:
+        'A' - 'D': Run to configure:
+            'A': Set ACE Mode
+            'N': Set Normal Mode
+
     
 ## TAStm32 to Computer
     0x01R - Reset successful
