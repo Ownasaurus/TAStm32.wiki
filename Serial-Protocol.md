@@ -45,7 +45,7 @@
 ## Settings Byte
     0x80 : dpcm enable flag
     0x40 : overread value
-    0x20 : window mode
+    0x20 : clock filter enable flag
     0x10 : window mode
     0x08 : window mode
     0x04 : window mode
