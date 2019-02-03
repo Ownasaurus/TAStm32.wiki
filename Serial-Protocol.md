@@ -45,12 +45,15 @@
 ## Settings Byte
     0x80 : dpcm enable flag
     0x40 : overread value
-    0x20 : clock filter enable flag
-    0x10 : window mode
-    0x08 : window mode
-    0x04 : window mode
-    0x02 : window mode
-    0x01 : window mode
+    0x20 : clock filter bit 5
+    0x10 : clock filter bit 4
+    0x08 : clock filter bit 3
+    0x04 : clock filter bit 2
+    0x02 : clock filter bit 1
+    0x01 : clock filter bit 0
+
+    The clock filter value is effectively between 0 and 63, inclusive. This number is multiplied by 0.25us.
+    Therefore, the clock filter value can be between 0us and 15.75 us.
 
 # Examples
 Reset all runs
