@@ -7,7 +7,6 @@ Support for multiple consoles is accomplished in a modular fashion using RJ45 po
 TODO: Explain D0, D1, D2 on NES and SNES
 
 # Pin Map for NUCLEO-F446RE Dev Board
-![Pin Map](https://i.imgur.com/QZ9kywN.png)
+![Pin Map](https://i.imgur.com/HSJxlVr.png)
 
-TODO: Update Pin Map (I think it changed a few versions back)
 TODO: Add a diagram of the N64 cable
