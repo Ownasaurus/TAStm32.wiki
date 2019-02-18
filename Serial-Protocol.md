@@ -2,23 +2,30 @@
 ## Computer to TAStm32
     'A' - 'D': Feeds the configured run with new data. See below for details
     'R': Reset/clear all configuration
-    'S': setup:
-        'A' - 'D': Run to configure:
-            'M': N64 run:
+    'S': setup
+        'A' - 'D': Run to configure
+            'M': N64 run
                 0x00: Controller byte
                 0x00: Settings byte
-            'S': SNES run:
+            'S': SNES run
                 0x00: Controller byte
                 0x00: Settings byte
-            'N': NES run:
+            'N': NES run
                 0x00: Controller byte
                 0x00: Settings byte
-    'T': Change Run DPCM Mode:
-        'A' - 'D': Run to configure:
-            'A': Set ACE Mode
-            'N': Set Normal Mode
+    'T': Set Trigger
+        'A' - 'D': Run to configure
+            4 Byte Frame Count
+                'A': Set ACE Mode
+                'N': Set Normal Mode
+                'S': Soft Reset
+                'H': Hard Reset
+    'P': Manual Power Control
+        'L': Power Off
+        'H': Power On
+        'S': Soft Reset
+        'H': Hard Reset
 
-    
 ## TAStm32 to Computer
     0x01R - Reset successful
     0x01S - Setup successful
