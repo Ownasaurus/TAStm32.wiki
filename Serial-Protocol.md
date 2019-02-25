@@ -25,19 +25,22 @@
         'H': Power On
         'S': Soft Reset
         'H': Hard Reset
+    '0x1F': Enable bulk transfer mode for run 'A'
+    '0x0F': Request 28 frames of data for run 'A'
+    '0x2F': Disable bulk transfer mode for run 'A'
 
 ## TAStm32 to Computer
     0x01R - Reset successful
     0x01S - Setup successful
     'A' - 'D': The configured run latched with new data,
                so the buffer wants another frame of input
+   '0x0F': Sending 28 frames of data to run 'A'
     0xFF - Prefix (A,B,C,D,R,S,T) not understood
     0xFE - run number (A,B,C,D) not recognized or supported
     0xFD - Number of controllers (should be 1,2,3,4) not recognized
     0xFC - Console type (should be 'M','S','N') not understood
     0xFB - DPCM fix mode (should be 'A' or 'N') not understood
     0xB0 - Buffer is full so more run data could not be added (B0 = Buffer Overrun)
-    0xB2 - Buffer is empty so more run data could not be provided to the console (B2 = Buffer Underrun)
 
 ## Controller Byte
     0x80 : controller p1-1
