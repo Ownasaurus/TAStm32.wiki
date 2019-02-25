@@ -34,7 +34,7 @@
     0x01S - Setup successful
     'A' - 'D': The configured run latched with new data,
                so the buffer wants another frame of input
-   '0x0F': Sending 28 frames of data to run 'A'
+    '0x0F': Sending 28 frames of data to run 'A'
     0xFF - Prefix (A,B,C,D,R,S,T) not understood
     0xFE - run number (A,B,C,D) not recognized or supported
     0xFD - Number of controllers (should be 1,2,3,4) not recognized
