@@ -9,4 +9,7 @@ TODO: Explain D0, D1, D2 on NES and SNES
 # Pin Map for NUCLEO-F446RE Dev Board
 ![Pin Map](https://i.imgur.com/HSJxlVr.png)
 
+# Custom PCB
+![TAStm32 PCB](https://imgur.com/a/y0LWjwp)
+
 TODO: Add a diagram of the N64 cable
