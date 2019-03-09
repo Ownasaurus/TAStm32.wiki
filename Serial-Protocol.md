@@ -111,7 +111,6 @@ Send data for Run 1/A with 1 controller
     0x2000 Z
     0x4000 B
     0x8000 A
-
 Plus 1 byte for the X axis and 1 byte for the Y axis
 
 # SNES Input Data
