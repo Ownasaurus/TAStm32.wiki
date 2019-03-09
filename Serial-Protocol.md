@@ -103,6 +103,7 @@ Send data for Run 1/A with 1 controller
     0x0020 L
     0x0040 (reserved/unused)
     0x0080 (reserved/unused)
+
     0x0100 Digital Pad Right
     0x0200 Digital Pad Left
     0x0400 Digital Pad Down
@@ -111,7 +112,9 @@ Send data for Run 1/A with 1 controller
     0x2000 Z
     0x4000 B
     0x8000 A
+
     1 byte for the X axis
+
     1 byte for the Y axis
 
 # SNES Input Data
