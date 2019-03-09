@@ -1,7 +1,7 @@
 # Commands
 ## Computer to TAStm32
     'A' - 'D': Feeds the configured run with new data. See below for details
-    'a' - 'd': Acknowledge bulk transfer for run. Bulk Data Rate Mode
+    'a' - 'd': Acknowledge bulk transfer for run. Bulk Data Mode
     'P': Manual Power Control
         '0': Power Off
         '1': Power On
