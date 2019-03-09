@@ -133,3 +133,14 @@ Plus 1 byte for the X axis and 1 byte for the Y axis
     0x2000   Select Button
     0x4000   Y Button
     0x8000   B Button
+
+# NES Input Data
+
+    0x01   Right Button
+    0x02   Left Button
+    0x04   Down Button
+    0x08   Up Button
+    0x10   Start Button
+    0x20   Select Button
+    0x40   B Button
+    0x80   A Button
