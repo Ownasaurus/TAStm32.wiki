@@ -15,14 +15,17 @@
                 0x00: Settings byte
     'T': Set Trigger
         'A' - 'D': Run to configure
-            4 Byte Frame Count
-                'A': Set ACE Mode
-                'N': Set Normal Mode
-                'S': Soft Reset
-                'H': Hard Reset
+            'A': Set ACE Mode
+                4-byte frame number
+            'N': Set Normal Mode
+                4-byte frame number
+            'S': Soft Reset
+                4-byte frame number
+            'H': Hard Reset
+                4-byte frame number
     'P': Manual Power Control
-        'L': Power Off
-        'H': Power On
+        '0': Power Off
+        '1': Power On
         'S': Soft Reset
         'H': Hard Reset
     0x1F: Enable bulk transfer mode for run 'A'
