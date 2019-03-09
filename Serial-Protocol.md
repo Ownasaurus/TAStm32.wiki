@@ -1,7 +1,7 @@
 # Commands
 ## Computer to TAStm32
-    'A' - 'D': Feeds the configured run with new data. See below for details
-    'a' - 'd': Acknowledge bulk transfer for run. Bulk Data Mode
+    'A' - 'D': Feeds the configured run with a single frame of new data. See below for details
+    'a' - 'd': Acknowledge completion of bulk transfer when using Bulk Data Mode
     'P': Manual Power Control
         '0': Power Off
         '1': Power On
@@ -39,13 +39,15 @@
     0x01S - Setup successful
     'A' - 'D': The configured run latched with new data,
                so the buffer wants another frame of input
-    'a' - 'd': Request bulk latch data for run
-    0xFF - Prefix (A,B,C,D,R,S,T) not understood
-    0xFE - run number (A,B,C,D) not recognized or supported
-    0xFD - Number of controllers (should be 1,2,3,4) not recognized
-    0xFC - Console type (should be 'M','S','N') not understood
+    'a' - 'd': Request 28 frames of data at once for the corresponding run
+    0xFA - Bulk transfer command not understood
     0xFB - DPCM fix mode (should be 'A' or 'N') not understood
+    0xFC - Console type (should be 'M','S','N') not understood
+    0xFD - Controller byte not valid
+    0xFE - Run number (A,B,C,D) not recognized or supported
+    0xFF - Prefix (A,B,C,D,a,b,c,d,P,Q,R,S,T) not understood
     0xB0 - Buffer is full so more run data could not be added (B0 = Buffer Overrun)
+    0xB2 - Buffer is empty (B2 = Buffer Underrun)
 
 ## Controller Byte
     0x80 : controller p1-1
