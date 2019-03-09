@@ -1,6 +1,16 @@
 # Commands
 ## Computer to TAStm32
     'A' - 'D': Feeds the configured run with new data. See below for details
+    'a' - 'd': Acknowledge bulk transfer for run. Bulk Data Rate Mode
+    'P': Manual Power Control
+        '0': Power Off
+        '1': Power On
+        'S': Soft Reset
+        'H': Hard Reset
+    'Q': Bulk Data Mode
+        'A' - 'D': Run to configure
+            '0': Disable
+            '1': Enable
     'R': Reset/clear all configuration
     'S': setup
         'A' - 'D': Run to configure
@@ -23,21 +33,13 @@
                 4-byte frame number
             'H': Hard Reset
                 4-byte frame number
-    'P': Manual Power Control
-        '0': Power Off
-        '1': Power On
-        'S': Soft Reset
-        'H': Hard Reset
-    0x1F: Enable bulk transfer mode for run 'A'
-    0x0F: Request 28 frames of data for run 'A'
-    0x2F: Disable bulk transfer mode for run 'A'
 
 ## TAStm32 to Computer
     0x01R - Reset successful
     0x01S - Setup successful
     'A' - 'D': The configured run latched with new data,
                so the buffer wants another frame of input
-    0x0F: Sending 28 frames of data to run 'A'
+    'a' - 'd': Request bulk latch data for run
     0xFF - Prefix (A,B,C,D,R,S,T) not understood
     0xFE - run number (A,B,C,D) not recognized or supported
     0xFD - Number of controllers (should be 1,2,3,4) not recognized
