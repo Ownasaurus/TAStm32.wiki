@@ -10,7 +10,8 @@ TODO: Explain D0, D1, D2 on NES and SNES
 ![Pin Map](https://github.com/Ownasaurus/TAStm32/blob/master/pinmap.png)
 
 
-# Custom PCB
-![TAStm32 PCB](https://i.imgur.com/WKYvIza.jpg)
+# Custom PCB v2
+![TAStm32 PCB v2](https://644db4de3505c40a0444-327723bce298e3ff5813fb42baeefbaa.ssl.cf1.rackcdn.com/325b6d1542c48caca8f2a9fc063e28f3.png)
+![TAStm32 PCB v2](https://644db4de3505c40a0444-327723bce298e3ff5813fb42baeefbaa.ssl.cf1.rackcdn.com/82b28dd346de88efa5c17845e7fe1e8b.png)
 
 TODO: Add a diagram of the N64 cable
