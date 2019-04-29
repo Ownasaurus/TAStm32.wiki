@@ -33,6 +33,7 @@
                 4-byte frame number
             'H': Hard Reset
                 4-byte frame number
+    '\xDF': Jump to DFU bootloader code
 
 ## TAStm32 to Computer
     0x01R - Reset successful
