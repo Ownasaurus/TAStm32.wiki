@@ -17,6 +17,9 @@
             'M': N64 run
                 0x00: Controller byte
                 0x00: Settings byte
+            'G': Gamecube run
+                0x00: Controller byte
+                0x00: Settings byte
             'S': SNES run
                 0x00: Controller byte
                 0x00: Settings byte
@@ -117,6 +120,38 @@ Send data for Run 1/A with 1 controller
     1 byte for the X axis
 
     1 byte for the Y axis
+
+# Gamecube Input Data
+
+    0x0001 A
+    0x0002 B
+    0x0004 X
+    0x0008 Y
+    0x0010 Start
+    0x0020 [always 0]
+    0x0040 [always 0]
+    0x0080 [always 0]
+
+    0x0100 Digital Pad Left
+    0x0200 Digital Pad Right
+    0x0400 Digital Pad Down
+    0x0800 Digital Pad Up
+    0x1000 Z
+    0x2000 R (button fully pressed)
+    0x4000 L (button fully pressed)
+    0x8000 [always 1]
+
+    1 byte for the analog X axis
+
+    1 byte for the analog Y axis
+
+    1 byte for the C-stick X axis
+
+    1 byte for the C-stick Y axis
+
+    1 byte for the L trigger axis
+
+    1 byte for the R trigger axis
 
 # SNES Input Data
 
