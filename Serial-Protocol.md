@@ -36,6 +36,8 @@
                 4-byte frame number
             'H': Hard Reset
                 4-byte frame number
+    'L': Simulate that a latch has occurred / advance the frame
+        'A' - 'D': Run to advance
     '\xDF': Jump to DFU bootloader code
 
 ## TAStm32 to Computer
