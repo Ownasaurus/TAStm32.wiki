@@ -40,8 +40,8 @@
         'A' - 'D': Run to advance
     'U': Setup latch train for a run
         'A' - 'D': Run Identifer
-            4-byte integer for length of latch train
-            1 or more 4-byte integer latch train data
+            2-byte integer for length of latch train
+            1 or more 2-byte integer latch train data
     '\xDF': Jump to DFU bootloader code
 
 ## TAStm32 to Computer
@@ -105,7 +105,7 @@ Send data for Run 1/A with 1 controller
 
 Latch Train command with 2 data frames [16384, 32768]
 
-    Send 0x55 ('U') 0x41 ('A') <0x02 0x00 0x00 0x00> (length of 2) <0x00 0x40 0x00 0x00> (16384) <0x00 0x80 0x00 0x00> (32768)
+    Send 0x55 ('U') 0x41 ('A') <0x02 0x00> (length of 2) <0x00 0x40> (16384) <0x00 0x80> (32768)
 
 # N64 Input Data
 
