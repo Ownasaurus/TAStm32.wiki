@@ -26,6 +26,9 @@
             'N': NES run
                 0x00: Controller byte
                 0x00: Settings byte
+            'J': Genesis run
+                0x00: Controller byte
+                0x00: Settings byte
     'T': Set Trigger
         'A' - 'D': Run to configure
             'A': Set ACE Mode
@@ -193,3 +196,30 @@ Latch Train command with 2 data frames [16384, 32768]
     0x20   Select Button
     0x40   B Button
     0x80   A Button
+
+# Genesis Input Data
+
+## Byte 1 & 2
+    0x01   Up
+    0x02   Down
+    0x04   Left
+    0x08   Right
+    0x10   A
+    0x20   B
+    0x40   C
+    0x80   Start
+
+## Byte 3
+    Matches Byte 1 & 2 for 3p runs or uses this format for 6button runs
+    0x01   Controller 1 X
+    0x02   Controller 1 Y
+    0x04   Controller 1 Z
+    0x08   Controller 1 Mode
+    0x10   Controller 2 X
+    0x20   Controller 2 Y
+    0x40   Controller 2 Z
+    0x80   Controller 2 Mode
+
+# Genesis Settings Byte
+
+    0x80   6 Button Mode (1 = True, 0 = False)
