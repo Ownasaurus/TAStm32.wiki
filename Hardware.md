@@ -16,3 +16,4 @@ Unlike the N64, the NES and SNES support multiple data lines. The NES supports u
 
 # Latest Case, v3
 ![Case v3](https://github.com/Ownasaurus/TAStm32/blob/master/Images/case_v3.png)
+![Case v3 alternate angle](https://github.com/Ownasaurus/TAStm32/blob/master/Images/case_v3%202.png)
