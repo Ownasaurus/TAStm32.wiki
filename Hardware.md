@@ -1,7 +1,7 @@
 # Interfacing the gaming console with the TAStm32
 Support for multiple consoles is accomplished in a modular fashion using RJ45 ports and cables designed by micro500. According to https://github.com/micro500/TASLink, "Cables were built with Eurocable brand CAT5 which is foil+braided shielded with a thick jacket." The design is as follows:
 
-![NES/SNES/N64 through RJ45](https://github.com/Ownasaurus/TAStm32/blob/master/Images/hardware.png)
+![NES/SNES/N64 through RJ45](https://github.com/Ownasaurus/TAStm32/blob/master/Images/hardware_pinmaps/hardware.png)
 
 ![Pin numbering](http://www.zytrax.com/images/rj45_top_front.gif)
 
