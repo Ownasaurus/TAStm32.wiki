@@ -75,7 +75,7 @@ This again does some crazy things. Once the music has finished, run **SMB3-mono-
 `python3 tastm32.py --console snes --players 1,5 --dpcm --clock 14 --transition 2122 A SMB3-mono-pcm.r16m`
 
 ### SMB3-mono-tune(2) by _rasteri_
-Used in combination with **SMB3-mono-pcm**. Sorry about the music but I’m a big hiphop fan :)
+Used in combination with **SMB3-mono-pcm**. Sorry about the music but I’m a big hiphop fan :)  
 `python3 tastm32.py --console snes --players 1,2,5,6 SMB3-mono-tune.r16m`
 
 ## Super Mario World
@@ -103,6 +103,6 @@ Plays stereo audio over the controller ports! Once it finishes play **SMW-stereo
 `python3 tastm32.py --console snes --players 1,2,5,6 --blank 3 smw_stereo_pcm_v6.r16m`
 
 ### SMW-stereo-tune(2) by _rasteri_
-Used in combination with **SMW-stereo-PCM**. Again sorry about the music :)
+Used in combination with **SMW-stereo-PCM**. Again sorry about the music :)  
 `python3 tastm32.py --console snes --players 1,2,5,6 SMW-stereo-tune.r16m`
 
