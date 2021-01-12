@@ -1,0 +1,98 @@
+File Location : http://rasteri.com/TAStm32_test_suite.zip
+
+These files are a "test suite" for TAStm32, and despite pushing the controller ports to their limits are designed to work 100% with no alteration. And also be entertaining :)
+
+If you would like to try other games, there are more NES TASs in the TASBot repository on github - https://github.com/dwangoac/TASBot-Projects/tree/master/replayfiles. Note however that these might require alteration to work properly.
+
+### Info about tasPod
+
+tasPod is a fork of TAStm32, designed to be entirely standalone and playback files from a USB stick. These improvements have been merged into the TAStm32 codebase and will be usable in the upcoming version (v4) of the TAStm32 board.
+
+**Example video** : https://www.youtube.com/watch?v=h0IXYlJI1YU
+
+
+# Playback guide
+
+### Optional Everdrive steps
+
+If you want to use an Everdrive, you will first have to : 
+1. Make sure “RESET DELAY” is “ON” in the Everdrive settings menu
+1. Load the game you want from the game list
+1. Keep the console switched on while you disconnect controller and connect TAStm32
+
+### Main guide
+
+1. Connect a cable between "Player 1" on the TAStm32 and controller port 1 of the console.
+1. Get the run ready - 
+    * If using computer-based playback -
+        1. Connect a Micro-USB cable between your computer and TAStm32
+        1. Type or paste the command for the appropriate TAS into your Windows/Linux/MacOS shell.  
+    * If using tasPod standalone playback - 
+        1. Connect the USB drive to the "Storage" port on TAStm32.
+        1. The TAStm32 screen will show "No USB", then after a few seconds a list of files.
+        1. Select the file you want using the UP/DOWN buttons.
+1. (if not using Everdrive) Insert the appropriate game into your console, and turn it on.
+1. Hold down the "RESET" button on your console.
+1. Hit "Return" to run the command line on your computer, or press the "PLAY" button on tasPod - the screen will change to show controller inputs.
+1. Release the "RESET" button on your console.
+
+If using an Everdrive, steps 4/5/6 must be done very quickly, otherwise the Everdrive menu will appear and confuse TAStm32 :(
+
+Some runs require BOTH controller cables to be connected, these are marked with a **(2)**. Connect the second cable between "Player 2" on the TAStm32 and controller port 2 of the console.
+
+# Run-specific information
+
+## Super Mario Bros.
+This is a great game to start testing with as it’s very simple but also very fun to watch.
+
+### `SMB-warps` by _HappyLee_
+Completes the game in **4m 57s** using warp zones.  
+`python3 ./tastm32.py --console nes SMB-warps.r08`
+
+### `SMB-warpless` by _HappyLee & Mars608_
+Completes the game in **18m 36s** without warp zones.  
+`python3 tastm32.py --console nes SMB-warpless.r08`
+
+## Gradius
+
+### `Gradius-adelikat` by _adelikat_
+This game doesn’t seem like it would be much fun to speedrun, but adelikat managed to pull off an amazing showcase nonetheless.
+`python3 tastm32.py --console nes Gradius-adelikat.r16m`
+
+## Super Mario Bros. 3
+This game lets us take things to a whole new level! 
+
+However you need a very specific version of SMB3 - it has to be the **NES "USA PRG1"** version, which is marked with **"NES-UM-USA-1"** on the cartridge. This can also be of course loaded from Everdrive if you don’t have a copy. 
+
+Also **SMB3-mono-pcm** does not work fully on a Famicom, it needs an NTSC (USA) NES (or perhaps an Analogue NT? I haven’t tested)
+
+### `SMB3-backdoor` by _Lord Tom_ (2)
+Does all kinds of crazy things with the SMB3 game - I won’t spoil the surprise!
+
+### `SMB3-mono-pcm` by many people (2)
+This again does some crazy things. Once the music has finished, run **SMB3-mono-tune** (WITHOUT resetting the console) for an additional surprise!
+
+### `SMB3-mono-tune` by _rasteri_ (2)
+Used in combination with **SMB3-mono-pcm**. Sorry about the music but I’m a big hiphop fan :)
+
+## Super Mario World
+Super Mario World lets us do even crazier things! Again you need a specific version - **USA SNES.**
+All of the runs below require you to start SMW from the beginning of the game - not from a savegame. Use the **SMW-del-save** run to delete the first savegame from the SMW cartridge so you don’t have to plug in a controller after every run.
+
+### `SMW-del-save` by _Ownasaurus_
+    Deletes the first savegame from the SMW cartridge, as mentioned earlier.
+
+### `SMW-warps` by __BrunoVisnadi__
+Completes SMW in **9m 35s** using Star World as a shortcut.
+
+### `SMW-Total-Control` by _MasterJun _(2)
+Similar to SMB3-backdoor but even more impressive.
+
+### `SMW-SMB` by _Masterjun _(2)
+    Again I won’t spoil the surprise.
+
+### `SMW-stereo-PCM` by _Total _(2)
+Plays stereo audio over the controller ports! Once it finishes play **SMW-stereo-tune** (WITHOUT resetting the console)
+
+### `SMW-stereo-tune` by _rasteri _(2)
+Used in combination with **SMW-stereo-PCM**. Again sorry about the music :)
