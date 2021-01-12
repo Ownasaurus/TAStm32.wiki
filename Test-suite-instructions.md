@@ -47,7 +47,7 @@ This is a great game to start testing with as it’s very simple but also very f
 
 ### `SMB-warps` by _HappyLee_
 Completes the game in **4m 57s** using warp zones.  
-`python3 ./tastm32.py --console nes SMB-warps.r08`
+`python3 tastm32.py --console nes SMB-warps.r08`
 
 ### `SMB-warpless` by _HappyLee & Mars608_
 Completes the game in **18m 36s** without warp zones.  
@@ -57,7 +57,7 @@ Completes the game in **18m 36s** without warp zones.
 
 ### `Gradius-adelikat` by _adelikat_
 This game doesn’t seem like it would be much fun to speedrun, but adelikat managed to pull off an amazing showcase nonetheless.
-`python3 tastm32.py --console nes Gradius-adelikat.r16m`
+`python3 tastm32.py --console nes Gradius-adelikat.r08`
 
 ## Super Mario Bros. 3
 This game lets us take things to a whole new level! 
@@ -66,33 +66,38 @@ However you need a very specific version of SMB3 - it has to be the **NES "USA P
 
 Also **SMB3-mono-pcm** does not work fully on a Famicom, it needs an NTSC (USA) NES (or perhaps an Analogue NT? I haven’t tested)
 
-### `SMB3-backdoor` by _Lord Tom_ (2)
+### `SMB3-backdoor`(2) by _Lord Tom_ 
 Does all kinds of crazy things with the SMB3 game - I won’t spoil the surprise!
+`python3 tastm32.py --console nes --players 1,5 --dpcm --clock 14 SMB3-backdoor.r08`
 
-### `SMB3-mono-pcm` by many people (2)
+### `SMB3-mono-pcm`(2) by many people
 This again does some crazy things. Once the music has finished, run **SMB3-mono-tune** (WITHOUT resetting the console) for an additional surprise!
+`python3 tastm32.py --console snes --players 1,5 --dpcm --clock 14 --transition 2122 A SMB3-mono-pcm.r16m`
 
-### `SMB3-mono-tune` by _rasteri_ (2)
+### `SMB3-mono-tune`(2) by _rasteri_
 Used in combination with **SMB3-mono-pcm**. Sorry about the music but I’m a big hiphop fan :)
+`python3 tastm32.py --console snes --players 1,2,5,6 SMB3-mono-tune.r16m`
 
 ## Super Mario World
 Super Mario World lets us do even crazier things! Again you need a specific version - **USA SNES.**
 All of the runs below require you to start SMW from the beginning of the game - not from a savegame. Use the **SMW-del-save** run to delete the first savegame from the SMW cartridge so you don’t have to plug in a controller after every run.
 
 ### `SMW-del-save` by _Ownasaurus_
-    Deletes the first savegame from the SMW cartridge, as mentioned earlier.
+Deletes the first savegame from the SMW cartridge, as mentioned earlier.
+`python3 tastm32.py --console snes SMB3-del-save.r16m`
 
-### `SMW-warps` by __BrunoVisnadi__
+### `SMW-warps` by _BrunoVisnadi_
 Completes SMW in **9m 35s** using Star World as a shortcut.
+`python3 tastm32.py --console snes SMW-warps.r16m`
 
-### `SMW-Total-Control` by _MasterJun _(2)
+### `SMW-Total-Control`(2) by _MasterJun_
 Similar to SMB3-backdoor but even more impressive.
 
-### `SMW-SMB` by _Masterjun _(2)
-    Again I won’t spoil the surprise.
+### `SMW-SMB`(2) by _Masterjun_
+Again I won’t spoil the surprise.
 
-### `SMW-stereo-PCM` by _Total _(2)
+### `SMW-stereo-PCM`(2) by _Total_
 Plays stereo audio over the controller ports! Once it finishes play **SMW-stereo-tune** (WITHOUT resetting the console)
 
-### `SMW-stereo-tune` by _rasteri _(2)
+### `SMW-stereo-tune`(2) by _rasteri_
 Used in combination with **SMW-stereo-PCM**. Again sorry about the music :)
