@@ -22,19 +22,19 @@ If you want to use an Everdrive, you will first have to :
 
 ### Main guide
 
-1. Connect a cable between "Player 1" on the TAStm32 and controller port 1 of the console.
+1. Connect a cable between **Player 1** on the TAStm32 and **controller port 1** of the console.
 1. Get the run ready - 
     * If using computer-based playback -
-        1. Connect a Micro-USB cable between your computer and TAStm32
+        1. Connect a Micro-USB cable between your computer and the **Computer **port of the TAStm32
         1. Type or paste the command for the appropriate TAS into your Windows/Linux/MacOS shell.  
     * If using tasPod standalone playback - 
-        1. Connect the USB drive to the "Storage" port on TAStm32.
-        1. The TAStm32 screen will show "No USB", then after a few seconds a list of files.
-        1. Select the file you want using the UP/DOWN buttons.
+        1. Connect the USB drive to the **storage **port on TAStm32.
+        1. The TAStm32 screen will show **No USB**, then after a few seconds a list of files.
+        1. Select the file you want using the **UP/DOWN** buttons.
 1. (if not using Everdrive) Insert the appropriate game into your console, and turn it on.
-1. Hold down the "RESET" button on your console.
-1. Hit "Return" to run the command line on your computer, or press the "PLAY" button on tasPod - the screen will change to show controller inputs.
-1. Release the "RESET" button on your console.
+1. Hold down the **RESET** button on your console.
+1. Hit "Return" on your computer to run the command line, or press the **play **button on tasPod - the screen will change to show controller inputs.
+1. Release the **RESET **button on your console.
 
 If using an Everdrive, steps 4/5/6 must be done very quickly, otherwise the Everdrive menu will appear and confuse TAStm32 :(
 
