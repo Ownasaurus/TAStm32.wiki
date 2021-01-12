@@ -1,6 +1,6 @@
-File Location : http://rasteri.com/TAStm32_test_suite.zip
-
 These files are a "test suite" for TAStm32, and despite pushing the controller ports to their limits, are designed to work 100% with no alteration. And also be entertaining :)
+
+File Location : http://rasteri.com/TAStm32_test_suite.zip
 
 If you would like to try other games, there are more NES TASs in the TASBot repository on github - https://github.com/dwangoac/TASBot-Projects/tree/master/replayfiles. Note however that these might require alteration to work properly.
 
