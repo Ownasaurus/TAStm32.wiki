@@ -1,6 +1,6 @@
 File Location : http://rasteri.com/TAStm32_test_suite.zip
 
-These files are a "test suite" for TAStm32, and despite pushing the controller ports to their limits are designed to work 100% with no alteration. And also be entertaining :)
+These files are a "test suite" for TAStm32, and despite pushing the controller ports to their limits, are designed to work 100% with no alteration. And also be entertaining :)
 
 If you would like to try other games, there are more NES TASs in the TASBot repository on github - https://github.com/dwangoac/TASBot-Projects/tree/master/replayfiles. Note however that these might require alteration to work properly.
 
@@ -16,7 +16,7 @@ tasPod is a fork of TAStm32, designed to be entirely standalone and playback fil
 ### Optional Everdrive steps
 
 If you want to use an Everdrive, you will first have to : 
-1. Make sure “RESET DELAY” is “ON” in the Everdrive settings menu
+1. Make sure **RESET DELAY** is **ON** in the Everdrive settings menu
 1. Load the game you want from the game list
 1. Keep the console switched on while you disconnect controller and connect TAStm32
 
@@ -25,22 +25,24 @@ If you want to use an Everdrive, you will first have to :
 1. Connect a cable between **Player 1** on the TAStm32 and **controller port 1** of the console.
 1. Get the run ready - 
     * If using computer-based playback -
-        1. Connect a Micro-USB cable between your computer and the **Computer **port of the TAStm32
-        1. Type or paste the command for the appropriate TAS into your Windows/Linux/MacOS shell.  
+        1. Connect a Micro-USB cable between your computer and the **COMPUTER** port of the TAStm32
+        1. Type or paste the command line for the appropriate TAS into your Windows/Linux/MacOS shell.  
     * If using tasPod standalone playback - 
-        1. Connect the USB drive to the **storage **port on TAStm32.
+        1. Connect the USB drive to the **STORAGE** port on TAStm32.
         1. The TAStm32 screen will show **No USB**, then after a few seconds a list of files.
         1. Select the file you want using the **UP/DOWN** buttons.
 1. (if not using Everdrive) Insert the appropriate game into your console, and turn it on.
 1. Hold down the **RESET** button on your console.
-1. Hit "Return" on your computer to run the command line, or press the **play **button on tasPod - the screen will change to show controller inputs.
-1. Release the **RESET **button on your console.
+1. Hit **RETURN** on your computer to run the command line, or the **PLAY** button on tasPod - the screen will change to show controller inputs.
+1. Release the **RESET** button on your console.
 
 If using an Everdrive, steps 4/5/6 must be done very quickly, otherwise the Everdrive menu will appear and confuse TAStm32 :(
 
 Some runs require BOTH controller cables to be connected, these are marked with a **(2)**. Connect the second cable between "Player 2" on the TAStm32 and controller port 2 of the console.
 
 # Run-specific information
+
+This section explains each run individually, along with any special instructions, and the command line you need to run if doing computer-based playback.
 
 ## Super Mario Bros.
 This is a great game to start testing with as it’s very simple but also very fun to watch.
