@@ -1,8 +1,11 @@
-These files are a "test suite" for TAStm32, and despite pushing the controller ports to their limits, are designed to work 100% with no alteration. And also be entertaining :)
+The TAStm32 Test Suite is designed to verify that a particular TAStm32 setup is working correctly by pushing the controller ports to their limits. And also be an entertaining showcase of the kinds of things TAStm32 is capable of :)
+
+This document contains information about each run, as well as instructions to get them running on TAStm32, either while hooked up to a computer or using the new tasPod standalone functionality.
 
 File Location : http://rasteri.com/TAStm32_test_suite.zip
 
 If you would like to try other games, there are more NES TASs in the TASBot repository on github - https://github.com/dwangoac/TASBot-Projects/tree/master/replayfiles. Note however that these might require alteration to work properly.
+
 
 ### Info about tasPod
 
