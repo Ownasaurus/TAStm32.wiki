@@ -6,9 +6,7 @@ If you would like to try other games, there are more NES TASs in the TASBot repo
 
 ### Info about tasPod
 
-tasPod is a fork of TAStm32, designed to be entirely standalone and playback files from a USB stick. These improvements have been merged into the TAStm32 codebase and will be usable in the upcoming version (v4) of the TAStm32 board.
-
-**Example video** : https://www.youtube.com/watch?v=h0IXYlJI1YU
+tasPod is a fork of TAStm32, designed to be entirely standalone and playback files from a USB stick. These improvements have been merged into the TAStm32 codebase and will be usable in the upcoming version (v4) of the TAStm32 board
 
 
 # Playback guide
