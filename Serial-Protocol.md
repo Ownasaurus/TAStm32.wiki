@@ -46,6 +46,7 @@
             2-byte integer for length of latch train
             1 or more 2-byte integer latch train data
     '\xDF': Jump to DFU bootloader code
+    '\xAA': Ping Command
 
 ## TAStm32 to Computer
     0x01R - Reset successful
@@ -53,6 +54,7 @@
     'A' - 'D': The configured run latched with new data,
                so the buffer wants another frame of input
     'a' - 'd': Request 28 frames of data at once for the corresponding run
+    0x55 - Pong, Sent in response to Ping Command
     0xFA - Bulk transfer command not understood
     0xFB - DPCM fix mode (should be 'A' or 'N') not understood
     0xFC - Console type (should be 'M','S','N') not understood
