@@ -73,13 +73,9 @@
 Should not be requested during run playback due to the size of the data transfered
 
     The Blob starts with a VarInt encoding the number of fields in the blob,
-
     Followed by a VarInt with the size (in bytes) of the Array of field names,
-
     Then the array itself which is a list of null byte terminated strings,
-
     Then a VarInt with the size (in bytes) of the Array of field values,
-
     And finally the array itself which is also a list of null byte terminated strings
 
 ### VarInt
@@ -88,6 +84,17 @@ Numbers in the Info Blob are encoded as VarInts like so:
 Values less than 128 are encoded as is in a single byte.
 
 Values greater than 127 have the first 7 bits encoded in the first byte with the greatest bit set to 1, and the remaining bits in the second byte
+
+### Extra
+For a TAStm32 supporting protocol version 1.0.0, the following fields are reported:
+
+    firmwareVersion: the replay device's firmware version. (Device-dependent; for TAStm32 the Git commit hash is currently used.)
+    maxSize: the maximum number of latches capable of being held in the device's buffer.
+    maxControllers: the number of physical controller ports available.
+    maxDataLanes: the maximum number of simultaneous data lane outputs.
+    maxTransitions: the maximum number of mid-run transitions allowed.
+    supportedConsoles: a comma-separated list of supported consoles. TAStm32 reports nes,snes,n64,gcn,genesis.
+
 
 ## Controller Byte
     0x80 : controller p1-1
