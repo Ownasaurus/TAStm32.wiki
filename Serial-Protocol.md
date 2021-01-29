@@ -2,6 +2,7 @@
 ## Computer to TAStm32
     'A' - 'D': Feeds the configured run with a single frame of new data. See below for details
     'a' - 'd': Acknowledge completion of bulk transfer when using Bulk Data Mode
+    'I': Request Info Blob. See below
     'P': Manual Power Control
         '0': Power Off
         '1': Power On
@@ -49,20 +50,44 @@
     '\xAA': Ping Command
 
 ## TAStm32 to Computer
-    0x01R - Reset successful
-    0x01S - Setup successful
+    0x01R : Reset successful
+    0x01S : Setup successful
     'A' - 'D': The configured run latched with new data,
                so the buffer wants another frame of input
     'a' - 'd': Request 28 frames of data at once for the corresponding run
-    0x55 - Pong, Sent in response to Ping Command
-    0xFA - Bulk transfer command not understood
-    0xFB - DPCM fix mode (should be 'A' or 'N') not understood
-    0xFC - Console type (should be 'M','S','N') not understood
-    0xFD - Controller byte not valid
-    0xFE - Run number (A,B,C,D) not recognized or supported
-    0xFF - Prefix (A,B,C,D,a,b,c,d,P,Q,R,S,T) not understood
-    0xB0 - Buffer is full so more run data could not be added (B0 = Buffer Overrun)
-    0xB2 - Buffer is empty (B2 = Buffer Underrun)
+    0x49 : Start of Infoblob marker
+    0x55 : Pong, Sent in response to Ping Command
+    0xFA : Bulk transfer command not understood
+    0xFB : DPCM fix mode (should be 'A' or 'N') not understood
+    0xFC : Console type (should be 'M','S','N') not understood
+    0xFD : Controller byte not valid
+    0xFE : Run number (A,B,C,D) not recognized or supported
+    0xFF : Prefix (A,B,C,D,a,b,c,d,P,Q,R,S,T) not understood
+    0xB0 : Buffer is full so more run data could not be added (B0 = Buffer Overrun)
+    0xB2 : Buffer is empty (B2 = Buffer Underrun)
+
+# Data Structures
+
+## Info Blob
+### The Info Blob
+Should not be requested during run playback due to the size of the data transfered
+
+    The Blob starts with a VarInt encoding the number of fields in the blob,
+
+    Followed by a VarInt with the size (in bytes) of the Array of field names,
+
+    Then the array itself which is a list of null byte terminated strings,
+
+    Then a VarInt with the size (in bytes) of the Array of field values,
+
+    And finally the array itself which is also a list of null byte terminated strings
+
+### VarInt
+Numbers in the Info Blob are encoded as VarInts like so:
+
+Values less than 128 are encoded as is in a single byte.
+
+Values greater than 127 have the first 7 bits encoded in the first byte with the greatest bit set to 1, and the remaining bits in the second byte
 
 ## Controller Byte
     0x80 : controller p1-1
@@ -74,7 +99,39 @@
     0x02 : controller p2-3
     0x01 : controller p2-4
 
-## Settings Byte
+
+## SNES Input Data
+
+    0x0001   4 Button
+    0x0002   3 Button
+    0x0004   2 Button
+    0x0008   1 Button
+    0x0010   R Button
+    0x0020   L Button
+    0x0040   X Button
+    0x0080   A Button
+
+    0x0100   Dpad Right
+    0x0200   Dpad Left
+    0x0400   Dpad Down
+    0x0800   Dpad Up
+    0x1000   Start Button
+    0x2000   Select Button
+    0x4000   Y Button
+    0x8000   B Button
+
+## NES Input Data
+
+    0x01   Right Button
+    0x02   Left Button
+    0x04   Down Button
+    0x08   Up Button
+    0x10   Start Button
+    0x20   Select Button
+    0x40   B Button
+    0x80   A Button
+
+## SNES/NES Settings Byte
     0x80 : dpcm enable flag
     0x40 : overread value
     0x20 : clock filter bit 5
@@ -87,32 +144,7 @@
     The clock filter value is effectively between 0 and 63, inclusive. This number is multiplied by 0.25us.
     Therefore, the clock filter value can be between 0us and 15.75 us.
 
-# Examples
-Reset all runs
-
-    Send 0x52 ('R')
-
-Reset all runs and program single controller run for NES with dpcm fix
-
-    Send 0x52 ('R') 0x53 ('S') 0x41 ('A') 0x4E ('N') 0x80 ('Controller Byte') 0x80 ('Settings Byte')
-
-Reset all runs and program single controller run for N64
-
-    Send 0x52 ('R') 0x53 ('S') 0x41 ('A') 0x4D ('M') 0x80 ('Controller Byte') 0x00 ('Settings Byte')
-
-Reset all runs and program dual controller run for N64
-
-    Send 0x52 ('R') 0x53 ('S') 0x41 ('A') 0x4D ('M') 0x88 ('Controller Byte') 0x00 ('Settings Byte')
-
-Send data for Run 1/A with 1 controller
-
-    Send 0x41 ('A') 0xFF 0xFF 0xFF 0xFF
-
-Latch Train command with 2 data frames [16384, 32768]
-
-    Send 0x55 ('U') 0x41 ('A') <0x02 0x00> (length of 2) <0x00 0x40> (16384) <0x00 0x80> (32768)
-
-# N64 Input Data
+## N64 Input Data
 
     0x0001 C-Right
     0x0002 C-Left
@@ -136,7 +168,7 @@ Latch Train command with 2 data frames [16384, 32768]
 
     1 byte for the Y axis
 
-# Gamecube Input Data
+## Gamecube Input Data
 
     0x0001 A
     0x0002 B
@@ -168,40 +200,9 @@ Latch Train command with 2 data frames [16384, 32768]
 
     1 byte for the R trigger axis
 
-# SNES Input Data
+## Genesis Input Data
 
-    0x0001   4 Button
-    0x0002   3 Button
-    0x0004   2 Button
-    0x0008   1 Button
-    0x0010   R Button
-    0x0020   L Button
-    0x0040   X Button
-    0x0080   A Button
-
-    0x0100   Dpad Right
-    0x0200   Dpad Left
-    0x0400   Dpad Down
-    0x0800   Dpad Up
-    0x1000   Start Button
-    0x2000   Select Button
-    0x4000   Y Button
-    0x8000   B Button
-
-# NES Input Data
-
-    0x01   Right Button
-    0x02   Left Button
-    0x04   Down Button
-    0x08   Up Button
-    0x10   Start Button
-    0x20   Select Button
-    0x40   B Button
-    0x80   A Button
-
-# Genesis Input Data
-
-## Byte 1 & 2
+### Byte 1 & 2
     0x01   Up
     0x02   Down
     0x04   Left
@@ -211,7 +212,7 @@ Latch Train command with 2 data frames [16384, 32768]
     0x40   C
     0x80   Start
 
-## Byte 3
+### Byte 3
     Matches Byte 1 & 2 for 3p runs or uses this format for 6button runs
     0x01   Controller 1 X
     0x02   Controller 1 Y
@@ -222,6 +223,31 @@ Latch Train command with 2 data frames [16384, 32768]
     0x40   Controller 2 Z
     0x80   Controller 2 Mode
 
-# Genesis Settings Byte
+### Genesis Settings Byte
 
     0x80   6 Button Mode (1 = True, 0 = False)
+
+# Examples
+Reset all runs
+
+    Send 0x52 ('R')
+
+Reset all runs and program single controller run for NES with dpcm fix
+
+    Send 0x52 ('R') 0x53 ('S') 0x41 ('A') 0x4E ('N') 0x80 ('Controller Byte') 0x80 ('Settings Byte')
+
+Reset all runs and program single controller run for N64
+
+    Send 0x52 ('R') 0x53 ('S') 0x41 ('A') 0x4D ('M') 0x80 ('Controller Byte') 0x00 ('Settings Byte')
+
+Reset all runs and program dual controller run for N64
+
+    Send 0x52 ('R') 0x53 ('S') 0x41 ('A') 0x4D ('M') 0x88 ('Controller Byte') 0x00 ('Settings Byte')
+
+Send data for Run 1/A with 1 controller
+
+    Send 0x41 ('A') 0xFF 0xFF 0xFF 0xFF
+
+Latch Train command with 2 data frames [16384, 32768]
+
+    Send 0x55 ('U') 0x41 ('A') <0x02 0x00> (length of 2) <0x00 0x40> (16384) <0x00 0x80> (32768)
