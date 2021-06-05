@@ -87,7 +87,7 @@ All of the runs below require you to start SMW from the beginning of the game - 
 
 ### SMW-del-save by _Ownasaurus_
 Deletes the first savegame from the SMW cartridge, as mentioned earlier.  
-`python3 tastm32.py --console snes SMB3-del-save.r16m`
+`python3 tastm32.py --console snes SMW-del-save.r16m`
 
 ### SMW-warps by _BrunoVisnadi_
 Completes SMW in **9m 35s** using Star World as a shortcut.  
