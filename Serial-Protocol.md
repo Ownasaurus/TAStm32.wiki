@@ -12,6 +12,12 @@
         'A' - 'D': Run to configure
             '0': Disable
             '1': Enable
+    'C': Controller mode (no buffer, repeat last input on underrun)
+        '0': Disable
+        '1': Enable
+    'r': Reset pin mode
+        '0': open-drain
+        '1': push-pull
     'R': Reset/clear all configuration
     'S': setup
         'A' - 'D': Run to configure
