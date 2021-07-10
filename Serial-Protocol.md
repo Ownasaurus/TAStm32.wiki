@@ -46,10 +46,12 @@
                 4-byte frame number
             'H': Hard Reset
                 4-byte frame number
+            'R': Rumble (GCN only. Waits for a rumble before proceeding with input.)
+                4-byte frame number
     'L': Simulate that a latch has occurred / advance the frame
         'A' - 'D': Run to advance
     'U': Setup latch train for a run
-        'A' - 'D': Run Identifer
+        'A' - 'D': Run Identifier
             2-byte integer for length of latch train
             1 or more 2-byte integer latch train data
     '\xDF': Jump to DFU bootloader code
@@ -76,7 +78,7 @@
 
 ## Info Blob
 ### The Info Blob
-Should not be requested during run playback due to the size of the data transfered
+Should not be requested during run playback due to the size of the data transferred
 
     The Blob starts with a VarInt encoding the number of fields in the blob,
     Followed by a VarInt with the size (in bytes) of the Array of field names,
