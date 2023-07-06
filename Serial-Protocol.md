@@ -12,7 +12,7 @@
         'A' - 'D': Run to configure
             '0': Disable
             '1': Enable
-    'C': Controller mode (no buffer, repeat last input on underrun)
+    'V': Controller mode (no buffer, repeat last input on underrun)
         '0': Disable
         '1': Enable
     'r': Reset pin mode
