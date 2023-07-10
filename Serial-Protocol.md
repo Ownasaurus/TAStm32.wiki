@@ -8,6 +8,9 @@
         '1': Power On
         'S': Soft Reset
         'H': Hard Reset
+    'p': Pause inputs for N64 or GCN, sending only blanks while enabled
+        '0': Unpause
+        '1': Pause
     'Q': Bulk Data Mode
         'A' - 'D': Run to configure
             '0': Disable
